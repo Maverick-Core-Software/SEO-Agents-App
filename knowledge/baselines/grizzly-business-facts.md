@@ -18,17 +18,11 @@ for the owner. This file is never compacted or rewritten by a model.
 
 ## Contact
 
-Three phone numbers exist. Use each exactly as described.
+One phone number is published for Grizzly Electrical Solutions (voice/calls only — Grizzly does not advertise SMS):
 
-- Customer text and call line: (469) 896-3862. This is the Twilio customer line. Use it for
-  every "text us a photo for a free quote" call to action. It accepts calls and texts.
-- Published main number: (469) 716-9870. This is the canonical published phone, authorized by
-  the owner (Carter Barns) on 2026-09-30. Use it when a post needs a plain "call us" number.
-- Google Business Profile and Facebook may still list the previous published number
-  (469) 863-9804 until those external listings are updated. Treat any such listing as an
-  unverified external edit pending owner verification, not the canonical published phone.
-- The owner also has a personal line that is deliberately not recorded in this repository.
-  Never publish any phone number other than the two above.
+- Published main number: (469) 896-3862. Canonical single Grizzly phone number (voice/calls only), updated 2026-12-28.
+- Retired / NEVER publish: (469) 716-9870 (Carter's personal cell, removed 2026-12-28), (469) 863-9804 (retired 2026-09-30), and (469) 863-9031 (retired 2026-11-20).
+- Never publish any phone number other than (469) 896-3862.
 - Email: contactus@grizzlyelectrical.net
 - Website: https://www.grizzlyelectricaltx.com/ is the only website domain.
   grizzlyelectrical.net is the email domain only, not a website.

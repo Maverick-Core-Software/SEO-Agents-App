@@ -122,24 +122,25 @@ const LOGO_PATH = process.env.GRIZZLY_LOGO_PATH || path.join(PROJECT_ROOT, 'asse
 const ENDCARD_PATH = process.env.GRIZZLY_ENDCARD_PATH || path.join(PROJECT_ROOT, 'assets', 'grizzly-endcard.jpg');
 
 // Canonical phone guard. Source of truth: knowledge/baselines/grizzly-business-facts.md.
-// The retired published main (469) 863-9804 must never be re-published — not from a
-// stale env override and not from queued schedule text.
-const RETIRED_MAIN_DIGITS = '4698639804';
+// Retired/personal numbers ((469) 863-9804 and personal cell (469) 716-9870) must never
+// be re-published — not from a stale env override and not from queued schedule text.
+const RETIRED_MAIN_DIGITS = ['4698639804', '4697169870'];
 
 function digitsOnly(text) {
   return String(text || '').replace(/\D/g, '');
 }
 
-/** True when `text` contains the retired published main number in any format. */
+/** True when `text` contains a retired or personal phone number in any format. */
 export function hasRetiredMainNumber(text) {
-  return digitsOnly(text).includes(RETIRED_MAIN_DIGITS);
+  const d = digitsOnly(text);
+  return RETIRED_MAIN_DIGITS.some((num) => d.includes(num));
 }
 
-/** Resolve a phone-line env override, refusing the retired main number. */
+/** Resolve a phone-line env override, refusing retired/personal numbers. */
 function resolvePhoneLine(envValue, fallback, envName) {
   const raw = String(envValue || '').trim();
   if (hasRetiredMainNumber(raw)) {
-    console.error(`[facebook-poster] ${envName} contains the retired main number — using ${fallback} instead.`);
+    console.error(`[facebook-poster] ${envName} contains a retired/personal number — using ${fallback} instead.`);
     return fallback;
   }
   return raw || fallback;
@@ -149,17 +150,14 @@ function resolvePhoneLine(envValue, fallback, envName) {
 // correct name + phone, regardless of what the video model hallucinates on
 // shirts or signs inside the clip.
 const BRAND_NAME = process.env.GRIZZLY_BRAND_NAME || 'Grizzly Electrical Solutions';
-const BRAND_PHONE = resolvePhoneLine(process.env.GRIZZLY_BRAND_PHONE, '(469) 716-9870', 'GRIZZLY_BRAND_PHONE');
+const BRAND_PHONE = resolvePhoneLine(process.env.GRIZZLY_BRAND_PHONE, '(469) 896-3862', 'GRIZZLY_BRAND_PHONE');
 const BRAND_TEXT_LINE = resolvePhoneLine(process.env.GRIZZLY_TEXT_LINE, '(469) 896-3862', 'GRIZZLY_TEXT_LINE');
 const BRAND_LOCATION = process.env.GRIZZLY_BRAND_LOCATION || 'Rowlett, TX';
 // First comment posted under every FB post. Fixed copy here (not the schedule's
 // CONTACT text) so the LLM can never garble a public-facing phone number.
-// (469) 896-3862 is the customer-chat Twilio text line (canonical:
-// Hermes-Supervisor hermes-config/operational-facts.yaml); the schedule's
-// CONTACT field now only gates whether the comment is posted.
 const FIRST_COMMENT = resolvePhoneLine(
   process.env.FB_FIRST_COMMENT,
-  '📲 Text us at (469) 896-3862 to get a free instant quote — calls welcome too!',
+  '📞 Call us at (469) 896-3862 for a free estimate!',
   'FB_FIRST_COMMENT',
 );
 const ENDCARD_FONT = resolveEndcardFont();

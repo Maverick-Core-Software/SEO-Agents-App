@@ -31,17 +31,22 @@ assert.equal(hasRetiredMainNumber('(469) 863-9804'), true, 'parenthesized retire
 assert.equal(hasRetiredMainNumber('469-863-9804'), true, 'hyphenated retired main');
 assert.equal(hasRetiredMainNumber('+1 469 863 9804'), true, 'prefixed retired main');
 assert.equal(hasRetiredMainNumber('4698639804'), true, 'plain retired main');
-assert.equal(hasRetiredMainNumber('Call (469) 716-9870'), false, 'new main is not retired');
-assert.equal(hasRetiredMainNumber('Text (469) 896-3862'), false, 'text line is not retired');
+assert.equal(hasRetiredMainNumber('Call (469) 716-9870'), true, 'personal cell 9870 is retired');
+assert.equal(hasRetiredMainNumber('Call (469) 896-3862'), false, 'canonical Grizzly line is not retired');
 assert.throws(
   () => buildCaption({ hook: 'Old panel?', body: 'Call (469) 863-9804 today.' }),
   /retired published main number/i,
   'queued retired number blocks the caption',
 );
+assert.throws(
+  () => buildCaption({ hook: 'Old panel?', body: 'Call (469) 716-9870 today.' }),
+  /retired published main number/i,
+  'queued personal 9870 blocks the caption',
+);
 assert.equal(
-  buildCaption({ hook: 'Old panel?', body: 'Call (469) 716-9870 today.' }),
-  'Old panel?\nCall (469) 716-9870 today.',
-  'new main number still builds normally',
+  buildCaption({ hook: 'Old panel?', body: 'Call (469) 896-3862 today.' }),
+  'Old panel?\nCall (469) 896-3862 today.',
+  'canonical main number builds normally',
 );
 
 // ── Schedule parsing ──────────────────────────────────────────────────
